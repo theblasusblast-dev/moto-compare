@@ -1,0 +1,48 @@
+<section class="container page about">
+  <h1 class="page-title">Sobre el sitio</h1>
+  <p>
+    MotoCompare es un proyecto académico de la materia Técnicas de Programación Frontend, construido
+    con Angular. Los datos son quemados: las especificaciones vienen de fichas técnicas de los
+    fabricantes, los precios son de referencia aproximados y las sedes son ficticias.
+  </p>
+
+  <h2>Equipo</h2>
+  <ul class="team">
+    @for (member of team; track member) {
+      <li>{{ member }}</li>
+    }
+  </ul>
+
+  <h2 id="cookies">Cookies que usamos</h2>
+  <ul>
+    <li><strong>mc_consent</strong> (necesaria): guarda tu decisión del banner, 180 días.</li>
+    <li><strong>mc_session</strong> (necesaria): mantiene tu sesión; se borra al cerrar sesión o el navegador.</li>
+    <li><strong>mc_remember_email</strong> (opcional): recuerda tu correo en el login, 30 días.</li>
+    <li><strong>mc_last_city</strong> (opcional): recuerda la última ciudad que buscaste en Marcas, 30 días.</li>
+  </ul>
+
+  <h3>Cookies activas ahora en tu navegador</h3>
+  @if (cookies().length) {
+    <table class="cookies">
+      <thead>
+        <tr><th scope="col">Nombre</th><th scope="col">Valor</th><th scope="col"><span class="visually-hidden">Acción</span></th></tr>
+      </thead>
+      <tbody>
+        @for (cookie of cookies(); track cookie.name) {
+          <tr>
+            <td>{{ cookie.name }}</td>
+            <td>{{ cookie.value }}</td>
+            <td><button type="button" class="btn btn-link btn-sm" (click)="deleteCookie(cookie.name)">Eliminar</button></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="muted">No hay cookies guardadas.</p>
+  }
+
+  <div class="actions">
+    <button type="button" class="btn btn-outline btn-sm" (click)="refresh()">Actualizar lista</button>
+    <button type="button" class="btn btn-primary btn-sm" (click)="resetConsent()">Cambiar mis preferencias de cookies</button>
+  </div>
+</section>

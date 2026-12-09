@@ -1,0 +1,19 @@
+# Dependencias y compilados
+/node_modules
+/dist
+/out-tsc
+/.angular
+
+# Editores y sistema
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+npm-debug.log*
+
+# Archivos temporales de la instalación
+_to_delete/
+
+# Logs de los scripts de instalacion
+scripts/*-log.txt

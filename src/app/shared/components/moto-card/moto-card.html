@@ -1,0 +1,34 @@
+<article class="card">
+  <div class="card__media">
+    <img
+      [src]="moto().image"
+      [alt]="moto().brand + ' ' + moto().model"
+      loading="lazy"
+      appImgFallback
+    />
+    <button
+      type="button"
+      class="card__fav"
+      [class.is-active]="favorites.isFavorite(moto().id)"
+      [attr.aria-pressed]="favorites.isFavorite(moto().id)"
+      [attr.aria-label]="(favorites.isFavorite(moto().id) ? 'Quitar de favoritos ' : 'Agregar a favoritos ') + moto().model"
+      (click)="favorites.toggle(moto().id)"
+    >
+      {{ favorites.isFavorite(moto().id) ? '★' : '☆' }}
+    </button>
+  </div>
+
+  <div class="card__body">
+    <span class="tag">{{ moto().category }}</span>
+    <h3 class="card__title">{{ moto().brand }} {{ moto().model }}</h3>
+    <ul class="card__specs" aria-label="Especificaciones">
+      <li>{{ moto().displacementCc }} cc</li>
+      <li>{{ moto().powerHp }} hp</li>
+      <li>{{ moto().torqueNm }} Nm</li>
+    </ul>
+    <div class="card__footer">
+      <strong class="card__price">{{ moto().price | cop }}</strong>
+      <a class="btn btn-outline btn-sm" [routerLink]="['/motocicletas', moto().id]">Ver detalle</a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,58 @@
+<section class="container page">
+  <a routerLink="/motocicletas" class="back">← Volver al catálogo</a>
+
+  @if (moto(); as moto) {
+    <div class="detail">
+      <div class="detail__media">
+        <img [src]="moto.image" [alt]="moto.brand + ' ' + moto.model" appImgFallback />
+      </div>
+
+      <div class="detail__info">
+        <span class="tag">{{ moto.category }}</span>
+        <h1 class="detail__title">{{ moto.brand }} {{ moto.model }}</h1>
+        <p class="detail__price">{{ moto.price | cop }}</p>
+        <p class="detail__desc">{{ moto.description }}</p>
+
+        <dl class="specs">
+          <div><dt>Cilindrada</dt><dd>{{ moto.displacementCc }} cc</dd></div>
+          <div><dt>Potencia</dt><dd>{{ moto.powerHp }} hp</dd></div>
+          <div><dt>Torque</dt><dd>{{ moto.torqueNm }} Nm</dd></div>
+        </dl>
+
+        <dl class="specs specs--small">
+          <div><dt>Peso</dt><dd>{{ moto.weightKg }} kg</dd></div>
+          <div><dt>Tanque</dt><dd>{{ moto.tankL }} L</dd></div>
+          <div><dt>Consumo aprox.</dt><dd>{{ moto.consumptionKmL }} km/L</dd></div>
+          <div><dt>Mantenimiento/año</dt><dd>{{ moto.maintenanceCostYear | cop }}</dd></div>
+        </dl>
+
+        @if (message()) {
+          <p class="alert alert-error" role="alert">{{ message() }}</p>
+        }
+
+        <div class="detail__actions">
+          <button type="button" class="btn btn-primary" (click)="addToCompare()">
+            {{ compare.has(moto.id) ? 'Ver en el comparador' : 'Comparar esta moto' }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline"
+            [attr.aria-pressed]="favorites.isFavorite(moto.id)"
+            (click)="favorites.toggle(moto.id)"
+          >
+            @if (favorites.isFavorite(moto.id)) {
+              <span aria-hidden="true">★</span> En favoritos
+            } @else {
+              <span aria-hidden="true">☆</span> Agregar a favoritos
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="not-found">
+      <h1>No encontramos esa moto</h1>
+      <a routerLink="/motocicletas" class="btn btn-primary">Ir al catálogo</a>
+    </div>
+  }
+</section>

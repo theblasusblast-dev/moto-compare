@@ -1,0 +1,137 @@
+<section class="container page">
+  <header class="head">
+    <div>
+      <h1 class="page-title">Mi Garaje</h1>
+      <p class="muted">Hola, {{ auth.currentUser()?.name }}. Aquí llevas el control de tus motos.</p>
+    </div>
+    <dl class="stats">
+      <div><dt>Motos</dt><dd>{{ garage.motos().length }}</dd></div>
+      <div><dt>Mantenimiento estimado/año</dt><dd>{{ yearlyCost() | cop }}</dd></div>
+      <div><dt>Por pagar en tareas</dt><dd>{{ pendingCost() | cop }}</dd></div>
+    </dl>
+  </header>
+
+  <!-- ===== Mis motos ===== -->
+  <section class="block" aria-labelledby="mis-motos">
+    <h2 id="mis-motos">Mis motos</h2>
+
+    <form class="inline-form" [formGroup]="motoForm" (ngSubmit)="addMoto()">
+      <div class="field">
+        <label for="g-moto">Modelo</label>
+        <select id="g-moto" class="input" formControlName="motoId">
+          <option value="" disabled>Elige tu moto</option>
+          @for (moto of catalog(); track moto.id) {
+            <option [value]="moto.id">{{ moto.brand }} {{ moto.model }}</option>
+          }
+        </select>
+      </div>
+      <div class="field field--sm">
+        <label for="g-year">Año</label>
+        <input id="g-year" class="input" type="number" formControlName="year" min="1990" [attr.max]="maxYear" />
+      </div>
+      <div class="field field--sm">
+        <label for="g-km">Kilometraje</label>
+        <input id="g-km" class="input" type="number" formControlName="km" min="0" />
+      </div>
+      <button type="submit" class="btn btn-primary" [disabled]="motoForm.invalid">Agregar moto</button>
+    </form>
+
+    @if (myMotos().length) {
+      <ul class="motos">
+        @for (owned of myMotos(); track owned.uid) {
+          <li class="moto">
+            @if (owned.moto; as moto) {
+              <img [src]="moto.image" [alt]="moto.brand + ' ' + moto.model" appImgFallback />
+              <div>
+                <strong>{{ moto.brand }} {{ moto.model }}</strong>
+                <small class="muted">{{ owned.year }} · {{ owned.km.toLocaleString('es-CO') }} km</small>
+              </div>
+            }
+            <button type="button" class="btn btn-link btn-sm" (click)="garage.removeMoto(owned.uid)">Quitar</button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="muted">Todavía no has agregado motos.</p>
+    }
+  </section>
+
+  <!-- ===== Tablero de mantenimiento (drag and drop) ===== -->
+  <section class="block" aria-labelledby="tablero">
+    <div class="block__head">
+      <h2 id="tablero">Tablero de mantenimiento</h2>
+      <button
+        type="button"
+        class="btn btn-outline btn-sm"
+        [disabled]="!myMotos().length"
+        (click)="showTaskForm.set(!showTaskForm())"
+      >
+        {{ showTaskForm() ? 'Cerrar' : '+ Nueva tarea' }}
+      </button>
+    </div>
+    <p class="muted">Arrastra las tarjetas entre columnas. En el celular usa el selector de cada tarjeta.</p>
+
+    @if (showTaskForm()) {
+      <form class="inline-form" [formGroup]="taskForm" (ngSubmit)="addTask()">
+        <div class="field">
+          <label for="t-title">Tarea</label>
+          <input id="t-title" class="input" formControlName="title" placeholder="Ej: Cambio de aceite" />
+        </div>
+        <div class="field">
+          <label for="t-moto">Moto</label>
+          <select id="t-moto" class="input" formControlName="garageMotoUid">
+            <option value="" disabled>Elige la moto</option>
+            @for (owned of myMotos(); track owned.uid) {
+              <option [value]="owned.uid">{{ motoName(owned.uid) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field field--sm">
+          <label for="t-cost">Costo (COP)</label>
+          <input id="t-cost" class="input" type="number" formControlName="cost" min="0" step="10000" />
+        </div>
+        <button type="submit" class="btn btn-primary" [disabled]="taskForm.invalid">Agregar</button>
+      </form>
+    }
+
+    <div class="kanban" cdkDropListGroup>
+      @for (column of columns; track column.status) {
+        <section class="column" [attr.aria-label]="column.title">
+          <h3 class="column__title">
+            {{ column.icon }} {{ column.title }}
+            <span class="column__count">{{ tasksFor(column.status).length }}</span>
+          </h3>
+          <div
+            class="column__list"
+            cdkDropList
+            [cdkDropListData]="column.status"
+            (cdkDropListDropped)="onTaskDrop($event)"
+          >
+            @for (task of tasksFor(column.status); track task.uid) {
+              <article class="task" cdkDrag [cdkDragData]="task" [class.task--done]="task.status === 'listo'">
+                <strong>{{ task.title }}</strong>
+                <small class="muted">{{ motoName(task.garageMotoUid) }}</small>
+                <div class="task__footer">
+                  <span>{{ task.cost | cop }}</span>
+                  <label class="visually-hidden" [for]="'estado-' + task.uid">Mover a</label>
+                  <select
+                    class="task__select"
+                    [id]="'estado-' + task.uid"
+                    (change)="onStatusSelect(task, $event)"
+                  >
+                    @for (option of columns; track option.status) {
+                      <option [value]="option.status" [selected]="option.status === task.status">{{ option.title }}</option>
+                    }
+                  </select>
+                  <button type="button" class="task__delete" [attr.aria-label]="'Eliminar ' + task.title" (click)="garage.removeTask(task.uid)">✕</button>
+                </div>
+              </article>
+            } @empty {
+              <p class="column__empty">Suelta tareas aquí</p>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  </section>
+</section>

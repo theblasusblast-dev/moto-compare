@@ -1,0 +1,130 @@
+.brands {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-7);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--space-4);
+}
+
+.brand {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  height: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+
+  &:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.brand__badge {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+.brand__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.geo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-soft);
+}
+
+.geo__controls {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-block: var(--space-4);
+
+  .field {
+    margin: 0;
+    flex: 1;
+    min-width: 180px;
+  }
+}
+
+.geo__manual {
+  margin-top: var(--space-4);
+}
+
+.geo__headline {
+  font-size: 1.05rem;
+  margin-top: 0;
+}
+
+.geo__map {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: var(--radius);
+  background: #ddd;
+}
+
+.geo__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+
+  a {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+}
+
+.geo__list {
+  padding-left: var(--space-5);
+
+  li {
+    margin-bottom: var(--space-2);
+  }
+}
+
+.geo__placeholder {
+  height: 100%;
+  min-height: 240px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+
+  span {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .geo {
+    grid-template-columns: 1fr;
+    padding: var(--space-4);
+  }
+
+  .geo__controls .btn {
+    width: 100%;
+  }
+}

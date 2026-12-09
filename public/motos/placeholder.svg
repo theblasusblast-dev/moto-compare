@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Imagen no disponible">
+  <rect width="400" height="300" fill="#f6f4f4"/>
+  <g fill="none" stroke="#36000f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+    <circle cx="105" cy="200" r="48"/>
+    <circle cx="295" cy="200" r="48"/>
+    <path d="M105 200 L165 135 L235 135 L295 200"/>
+    <path d="M165 135 L195 200 L235 135"/>
+    <path d="M235 135 L255 95 L285 95"/>
+    <path d="M150 120 L200 120"/>
+  </g>
+  <text x="200" y="280" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" fill="#6f6f6f">Imagen no disponible</text>
+</svg>

@@ -1,0 +1,62 @@
+<section class="container page">
+  <header class="catalog__head">
+    <h1 class="page-title">Catálogo de motocicletas</h1>
+    <p class="muted" aria-live="polite">{{ filtered().length }} resultado(s)</p>
+  </header>
+
+  <form class="filters" role="search" (submit)="$event.preventDefault()">
+    <div class="filter">
+      <label for="f-marca">Marca</label>
+      <select id="f-marca" class="input" [ngModel]="selectedBrand()" (ngModelChange)="selectedBrand.set($event)" name="marca">
+        @for (brand of brands; track brand) {
+          <option [value]="brand">{{ brand }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="filter">
+      <label for="f-categoria">Categoría</label>
+      <select id="f-categoria" class="input" [ngModel]="selectedCategory()" (ngModelChange)="selectedCategory.set($event)" name="categoria">
+        @for (category of categories; track category) {
+          <option [value]="category">{{ category }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="filter">
+      <label for="f-orden">Ordenar por</label>
+      <select id="f-orden" class="input" [ngModel]="sort()" (ngModelChange)="sort.set($event)" name="orden">
+        <option value="relevancia">Relevancia</option>
+        <option value="precio-asc">Menor precio</option>
+        <option value="precio-desc">Mayor precio</option>
+        <option value="potencia">Más potencia</option>
+      </select>
+    </div>
+
+    <div class="filter filter--grow">
+      <label for="f-buscar">Buscar</label>
+      <input
+        id="f-buscar"
+        class="input"
+        type="search"
+        placeholder="Ej: Duke, Ninja, Honda…"
+        name="buscar"
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event)"
+      />
+    </div>
+  </form>
+
+  @if (filtered().length) {
+    <div class="grid">
+      @for (moto of filtered(); track moto.id) {
+        <app-moto-card [moto]="moto" />
+      }
+    </div>
+  } @else {
+    <div class="empty">
+      <p>No hay motos con esos filtros.</p>
+      <button type="button" class="btn btn-outline" (click)="clearFilters()">Limpiar filtros</button>
+    </div>
+  }
+</section>

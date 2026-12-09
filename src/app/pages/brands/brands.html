@@ -1,0 +1,102 @@
+<section class="container page">
+  <h1 class="page-title">Marcas</h1>
+  <p class="muted">Elige una marca para ver sus modelos en el catálogo.</p>
+
+  <ul class="brands">
+    @for (brand of brands; track brand.name) {
+      <li>
+        <a class="brand" [routerLink]="['/motocicletas']" [queryParams]="{ marca: brand.name }">
+          <span class="brand__badge" aria-hidden="true">{{ brand.name.charAt(0) }}</span>
+          <span class="brand__info">
+            <strong>{{ brand.name }}</strong>
+            <small class="muted">{{ brand.country }} · {{ brand.models }} modelo(s)</small>
+            <small>{{ brand.tagline }}</small>
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+
+  <!-- ===== Geolocalización: sede más cercana ===== -->
+  <section class="geo" aria-labelledby="geo-titulo">
+    <div class="geo__intro">
+      <h2 id="geo-titulo">📍 ¿Dónde está la sede más cercana?</h2>
+      <p class="muted">
+        Usamos la ubicación de tu navegador (solo en este equipo, no se envía a ningún servidor)
+        para encontrar el punto de venta más cerca de ti.
+      </p>
+
+      <div class="geo__controls">
+        <div class="field">
+          <label for="geo-marca">Marca que buscas</label>
+          <select id="geo-marca" class="input" (change)="onBrandChange($event)">
+            @for (option of brandOptions; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-primary" [disabled]="status() === 'loading'" (click)="locate()">
+          {{ status() === 'loading' ? 'Buscando…' : 'Usar mi ubicación' }}
+        </button>
+      </div>
+
+      @if (status() === 'error') {
+        <div class="alert alert-error" role="alert">{{ errorMessage() }}</div>
+      }
+
+      <div class="field geo__manual">
+        <label for="geo-ciudad">O elige tu ciudad</label>
+        <select id="geo-ciudad" class="input" (change)="onCityChange($event)">
+          <option value="" [selected]="!lastCity()" disabled>Selecciona una ciudad</option>
+          @for (city of cities; track city) {
+            <option [value]="city" [selected]="city === lastCity()">{{ city }}</option>
+          }
+        </select>
+        @if (lastCity()) {
+          <small class="muted">Última ciudad recordada (cookie): {{ lastCity() }}</small>
+        }
+      </div>
+    </div>
+
+    <div class="geo__result" aria-live="polite">
+      @if (status() === 'ready') {
+      @if (nearest(); as nearest) {
+        <p class="geo__headline">
+          La sede más cercana a <strong>{{ originLabel() }}</strong> es
+          <strong>{{ nearest.name }}</strong>, a {{ nearest.distanceKm.toFixed(1) }} km.
+        </p>
+        @if (mapUrl(); as url) {
+          <iframe
+            class="geo__map"
+            [src]="url"
+            title="Mapa con la sede más cercana"
+            loading="lazy"
+          ></iframe>
+          <p class="geo__legend">
+            <span aria-hidden="true">📍</span>
+            El marcador muestra {{ originLabel() === 'tu ubicación actual' ? 'tu ubicación actual' : 'el centro de ' + originLabel() }}.
+            <a [href]="directionsUrl()" target="_blank" rel="noopener">Cómo llegar a la sede →</a>
+          </p>
+        }
+        <ol class="geo__list">
+          @for (dealer of ranking(); track dealer.id) {
+            <li>
+              <strong>{{ dealer.name }}</strong> — {{ dealer.address }}, {{ dealer.city }}
+              <span class="muted">({{ dealer.distanceKm.toFixed(1) }} km)</span>
+              <br /><small class="muted">{{ dealer.brands.join(' · ') }}</small>
+            </li>
+          }
+        </ol>
+      } @else {
+        <p class="muted">No hay sedes con esa marca. Prueba con "Cualquier marca".</p>
+      }
+      } @else {
+        <div class="geo__placeholder">
+          <span aria-hidden="true">🗺️</span>
+          <p class="muted">Aquí verás el mapa con la sede más cercana.</p>
+        </div>
+      }
+    </div>
+  </section>
+</section>

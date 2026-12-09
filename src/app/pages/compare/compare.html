@@ -1,0 +1,141 @@
+<section class="container page">
+  <header class="head">
+    <div>
+      <h1 class="page-title">Comparador</h1>
+      <p class="muted">
+        Arrastra hasta {{ max }} motos a la zona de comparación. En el celular también puedes usar
+        el botón <strong>+</strong>.
+      </p>
+    </div>
+    @if (selected().length) {
+      <button type="button" class="btn btn-outline btn-sm" (click)="compare.clear()">Vaciar comparación</button>
+    }
+  </header>
+
+  @if (message()) {
+    <p class="alert alert-error" role="alert">{{ message() }}</p>
+  }
+
+  <div class="board" cdkDropListGroup>
+    <!-- Zona de comparación (destino) -->
+    <section class="zone" aria-labelledby="zona-titulo">
+      <h2 id="zona-titulo" class="zone__title">
+        Tu comparación <span class="muted">({{ selected().length }}/{{ max }})</span>
+      </h2>
+
+      <div
+        class="zone__list"
+        cdkDropList
+        cdkDropListOrientation="mixed"
+        [cdkDropListData]="selected()"
+        [cdkDropListEnterPredicate]="canEnter"
+        (cdkDropListDropped)="onDropToSelected($event)"
+      >
+        @for (moto of selected(); track moto.id; let i = $index) {
+          <article class="slot" cdkDrag [cdkDragData]="moto">
+            <div class="slot__placeholder" *cdkDragPlaceholder></div>
+            @if (selected().length > 1) {
+              <span class="slot__wins" [attr.aria-label]="'Gana ' + wins()[i] + ' criterios'">
+                🏆 {{ wins()[i] }}
+              </span>
+            }
+            <img [src]="moto.image" [alt]="moto.brand + ' ' + moto.model" appImgFallback />
+            <span class="tag">{{ moto.category }}</span>
+            <h3>{{ moto.brand }} {{ moto.model }}</h3>
+            <p class="slot__price">{{ moto.price | cop }}</p>
+            <button type="button" class="slot__remove" [attr.aria-label]="'Quitar ' + moto.model" (click)="remove(moto)">
+              ✕
+            </button>
+          </article>
+        }
+        @for (empty of emptySlots(); track $index) {
+          <div class="slot slot--empty" aria-hidden="true">
+            <span>Suelta una moto aquí</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Motos disponibles (origen) -->
+    <section class="pool" aria-labelledby="pool-titulo">
+      <div class="pool__head">
+        <h2 id="pool-titulo" class="zone__title">Motos disponibles</h2>
+        <label class="visually-hidden" for="buscar-pool">Buscar moto</label>
+        <input
+          id="buscar-pool"
+          class="input"
+          type="search"
+          placeholder="Buscar…"
+          [value]="search()"
+          (input)="onSearch($event)"
+        />
+      </div>
+
+      <div
+        class="pool__list"
+        cdkDropList
+        cdkDropListSortingDisabled
+        [cdkDropListData]="pool()"
+        (cdkDropListDropped)="onDropToPool($event)"
+      >
+        @for (moto of pool(); track moto.id) {
+          <div class="chip" cdkDrag [cdkDragData]="moto">
+            <span class="chip__grip" aria-hidden="true">⠿</span>
+            <img [src]="moto.image" alt="" appImgFallback />
+            <span class="chip__name">{{ moto.brand }} {{ moto.model }}</span>
+            <button
+              type="button"
+              class="chip__add"
+              [disabled]="compare.isFull()"
+              [attr.aria-label]="'Agregar ' + moto.model + ' al comparador'"
+              (click)="add(moto)"
+            >+</button>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+
+  @if (selected().length >= 2) {
+    <section class="result" aria-labelledby="resultado">
+      <h2 id="resultado">Resultado</h2>
+      <p class="verdict">{{ verdict() }}</p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="visually-hidden">Comparación de especificaciones</caption>
+          <thead>
+            <tr>
+              <th scope="col">Criterio</th>
+              @for (moto of selected(); track moto.id) {
+                <th scope="col">{{ moto.model }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of table(); track row.label) {
+              <tr>
+                <th scope="row">{{ row.label }}</th>
+                @for (cell of row.cells; track $index) {
+                  <td [class.is-winner]="cell.winner">
+                    {{ cell.text }}
+                    @if (cell.winner) {
+                      <span class="badge" aria-label="mejor valor">★</span>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="muted note">★ = mejor valor del criterio. Consumo y mantenimiento son estimaciones.</p>
+    </section>
+  } @else if (selected().length === 1) {
+    <p class="hint">Agrega al menos una moto más para ver la tabla comparativa.</p>
+  } @else {
+    <p class="hint">
+      ¿No sabes cuál elegir? Empieza por el <a routerLink="/motocicletas">catálogo</a> o arrastra dos motos aquí arriba.
+    </p>
+  }
+</section>

@@ -1,0 +1,36 @@
+<section class="hero">
+  <div class="container hero__inner">
+    <h1 class="hero__title">Descubre, compara y administra tu moto desde un mismo lugar</h1>
+    <p class="hero__text">
+      MotoCompare reúne características, precios y costos de mantenimiento para que elijas todo con
+      información real — y, si ya tienes una, lleves el control desde acá.
+    </p>
+    <div class="hero__actions">
+      <a routerLink="/motocicletas" class="btn btn-primary hero__cta">Explorar Catálogo</a>
+      <a routerLink="/comparador" class="btn btn-link">Comparar Motos</a>
+    </div>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="destacadas">
+  <div class="section__head">
+    <h2 id="destacadas">Destacadas</h2>
+    <a routerLink="/motocicletas" class="section__more">Ver las {{ total() }} motos →</a>
+  </div>
+  <div class="grid">
+    @for (moto of featured(); track moto.id) {
+      <app-moto-card [moto]="moto" />
+    }
+  </div>
+</section>
+
+<section class="container section features" aria-label="Funcionalidades">
+  @for (feature of features; track feature.title) {
+    <article class="feature">
+      <span class="feature__icon" aria-hidden="true">{{ feature.icon }}</span>
+      <h3>{{ feature.title }}</h3>
+      <p class="muted">{{ feature.text }}</p>
+      <a [routerLink]="feature.link" class="feature__link">{{ feature.cta }} →</a>
+    </article>
+  }
+</section>

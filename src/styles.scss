@@ -1,0 +1,290 @@
+/* =========================================================
+   Estilos globales de MotoCompare.
+   Todos los colores, radios y espacios salen de variables CSS
+   para no duplicar valores (buena práctica de la rúbrica).
+   ========================================================= */
+:root {
+  --color-primary: #36000f;          /* vinotinto del mockup */
+  --color-primary-hover: #6e2a3b;    /* estado hover del botón principal */
+  --color-primary-soft: #f8c9cf;     /* rosado del hover en "Ver detalle" */
+  --color-primary-strong: #a65a62;   /* estado presionado */
+  --color-text: #141414;
+  --color-muted: #6f6f6f;
+  --color-border: #d6d6d6;
+  --color-surface: #ffffff;
+  --color-bg-soft: #f6f4f4;
+  --color-success: #1f7a4d;
+  --color-error: #b3261e;
+  --color-gold: #c99700;
+
+  --font-base: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --container: 1180px;
+  --shadow-card: 0 2px 10px rgb(0 0 0 / 0.06);
+  --shadow-lift: 0 10px 24px rgb(54 0 15 / 0.18);
+  --transition: 180ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-base);
+  color: var(--color-text);
+  background: var(--color-surface);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 var(--space-4);
+}
+
+.container {
+  width: min(100% - 2rem, var(--container));
+  margin-inline: auto;
+}
+
+.page {
+  padding-block: var(--space-6) var(--space-7);
+}
+
+.page-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font: 600 0.95rem var(--font-base);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-primary-soft);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.btn-outline {
+  background: #fff;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-soft);
+}
+
+.btn-outline:active:not(:disabled) {
+  background: var(--color-primary-strong);
+  color: #fff;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--color-text);
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+.btn-sm {
+  min-height: 34px;
+  padding: 0 var(--space-3);
+  font-size: 0.85rem;
+}
+
+/* ---------- Formularios ---------- */
+.form-card {
+  max-width: 460px;
+  margin-inline: auto;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.input,
+select.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: 400 1rem var(--font-base);
+  background: #fff;
+}
+
+.input.is-invalid {
+  border-color: var(--color-error);
+}
+
+.field-error {
+  color: var(--color-error);
+  font-size: 0.82rem;
+}
+
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-4);
+  font-size: 0.92rem;
+}
+
+.alert-error {
+  background: #fdecea;
+  color: var(--color-error);
+}
+
+.alert-success {
+  background: #e6f4ec;
+  color: var(--color-success);
+}
+
+.tag {
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Drag and drop (Angular CDK) ----------
+   Estilos globales porque la vista previa se renderiza en <body>. */
+.cdk-drag-preview {
+  box-shadow: var(--shadow-lift);
+  border-radius: var(--radius);
+  opacity: 0.95;
+  transform: rotate(-2deg);
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.35;
+  outline: 2px dashed var(--color-primary);
+}
+
+.cdk-drag-animating {
+  transition: transform 220ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
+  transition: transform 220ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  font-size: 0.92rem;
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primary);
+  }
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.switch {
+  text-align: center;
+  margin: var(--space-5) 0 0;
+  font-size: 0.92rem;
+
+  a {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+}
